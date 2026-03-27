@@ -1,6 +1,7 @@
 package com.natalia.paymentsystem.controller;
 
 
+import com.natalia.paymentsystem.dto.TransactionRequest;
 import com.natalia.paymentsystem.model.Transaction;
 import com.natalia.paymentsystem.service.TransactionService;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +19,7 @@ public class TransactionController {
     private final TransactionService transactionService;
 
     @PostMapping
-    public Transaction createTransaction(@RequestBody Transaction request){
+    public Transaction createTransaction(@RequestBody TransactionRequest request){
         return transactionService.executeTransaction(
                 request.getUserId(),
                 request.getAmount(),
