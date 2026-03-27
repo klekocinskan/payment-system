@@ -23,4 +23,10 @@ public class UserService {
 
         return userRepository.save(userData);
     }
+
+
+    public UserData getUser(String id){
+        return userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+    }
 }

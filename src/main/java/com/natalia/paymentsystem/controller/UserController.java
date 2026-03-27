@@ -21,4 +21,9 @@ public class UserController {
                 request.getCurrency()
         );
     }
+
+    @GetMapping("/{id}")
+    public UserData getUser(@PathVariable String id){
+        return userService.getUser(id);
+    }
 }
