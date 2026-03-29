@@ -7,6 +7,11 @@ import com.natalia.paymentsystem.repository.TransactionRepository;
 import com.natalia.paymentsystem.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+
+
 import static org.mockito.Mockito.when;
 
 import java.time.Instant;
@@ -74,23 +79,25 @@ public class TransactionServiceTest {
                 .status(TransactionStatus.SUCCESS)
                 .timestamp(Instant.now())
                 .build();
+
         Transaction t2 = Transaction.builder()
-                .id("1")
+                .id("2")
                 .userId("1")
-                .amount(100)
+                .amount(200)
                 .currency("PLN")
                 .status(TransactionStatus.SUCCESS)
                 .timestamp(Instant.now())
                 .build();
 
-        when(transactionRepository.findByUserId("1"))
-                .thenReturn(List.of(t1, t2));
+        PageRequest pageable = PageRequest.of(0, 2);
+        Page<Transaction> page = new PageImpl<>(List.of(t1, t2));
 
+        when(transactionRepository.findByUserId("1", pageable))
+                .thenReturn(page);
 
-        List<Transaction> result = transactionService.getTransactionsByUserId("1");
+        Page<Transaction> result = transactionService.getTransactionsByUserId("1", pageable);
 
-        assertThat(result).hasSize(2);
+        assertThat(result.getContent()).hasSize(2);
     }
-
 
 }

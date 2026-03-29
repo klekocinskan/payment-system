@@ -14,6 +14,9 @@ import java.util.UUID;
 
 import java.time.Instant;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -75,8 +78,8 @@ public class TransactionService {
 
     }
 
-    public List<Transaction> getAllTransactions() {
-        return transactionRepository.findAll();
+    public Page<Transaction> getAllTransactions(Pageable pageable) {
+        return transactionRepository.findAll(pageable);
     }
 
     public Transaction getTransactionById(String id) {
@@ -84,7 +87,7 @@ public class TransactionService {
                 .orElseThrow(() -> new TransactionNotFoundException(id));
     }
 
-    public List<Transaction> getTransactionsByUserId(String userId) {
-        return transactionRepository.findByUserId(userId);
+    public Page<Transaction> getTransactionsByUserId(String userId, Pageable pageable) {
+        return transactionRepository.findByUserId(userId, pageable);
     }
 }

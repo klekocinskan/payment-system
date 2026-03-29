@@ -11,6 +11,8 @@ import java.util.List;
 public class TransactionResponse {
 
         private List<Transaction> data;
-        private int count;
+        private int page;
+        private int size;
+        private long totalElements;
 
 }

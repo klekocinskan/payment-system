@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 @RestController
 @RequestMapping("/transactions")
 @RequiredArgsConstructor
@@ -36,17 +39,23 @@ public class TransactionController {
 
     @GetMapping
     public TransactionResponse getTransactions(
-            @RequestParam(required = false) String userId
+            @RequestParam(required = false) String userId,
+            Pageable pageable
     ) {
-        List<Transaction> transactions;
+        Page<Transaction> page;
 
         if (userId != null) {
-            transactions = transactionService.getTransactionsByUserId(userId);
+            page = transactionService.getTransactionsByUserId(userId, pageable);
         } else {
-            transactions = transactionService.getAllTransactions();
+            page = transactionService.getAllTransactions(pageable);
         }
 
-        return new TransactionResponse(transactions, transactions.size());
+        return new TransactionResponse(
+                page.getContent(),
+                page.getNumber(),
+                page.getSize(),
+                page.getTotalElements()
+        );
     }
 
 }
