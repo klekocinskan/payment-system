@@ -43,6 +43,12 @@ public class TransactionService {
         }
 
         var user = userOptional.get();
+
+        if (!user.getCurrency().equals(currency)) {
+            log.error("Currency mismatch: user={}, transaction={}", user.getCurrency(), currency);
+            throw new IllegalArgumentException("Currency mismatch between user and transaction");
+        }
+
         TransactionStatus status;
 
         if(amount <= 0){
