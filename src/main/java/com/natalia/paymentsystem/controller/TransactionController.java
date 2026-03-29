@@ -2,13 +2,13 @@ package com.natalia.paymentsystem.controller;
 
 
 import com.natalia.paymentsystem.dto.TransactionRequest;
+import com.natalia.paymentsystem.dto.TransactionResponse;
 import com.natalia.paymentsystem.model.Transaction;
 import com.natalia.paymentsystem.service.TransactionService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/transactions")
@@ -25,5 +25,11 @@ public class TransactionController {
                 request.getAmount(),
                 request.getCurrency()
         );
+    }
+
+    @GetMapping
+    public TransactionResponse getAllTransactions() {
+        List<Transaction> transactions = transactionService.getAllTransactions();
+        return new TransactionResponse(transactions, transactions.size());
     }
 }
