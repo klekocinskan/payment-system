@@ -83,4 +83,8 @@ public class TransactionService {
         return transactionRepository.findById(id)
                 .orElseThrow(() -> new TransactionNotFoundException(id));
     }
+
+    public List<Transaction> getTransactionsByUserId(String userId) {
+        return transactionRepository.findByUserId(userId);
+    }
 }

@@ -9,6 +9,8 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import static org.mockito.Mockito.when;
 
+import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -60,6 +62,34 @@ public class TransactionServiceTest {
         Transaction result = transactionService.executeTransaction("1", 20000, "PLN");
 
         assertThat(result.getStatus()).isEqualTo(TransactionStatus.FLAGGED);
+    }
+
+    @Test
+    void shouldReturnTransactionsByUserId() {
+        Transaction t1 = Transaction.builder()
+                .id("1")
+                .userId("1")
+                .amount(100)
+                .currency("PLN")
+                .status(TransactionStatus.SUCCESS)
+                .timestamp(Instant.now())
+                .build();
+        Transaction t2 = Transaction.builder()
+                .id("1")
+                .userId("1")
+                .amount(100)
+                .currency("PLN")
+                .status(TransactionStatus.SUCCESS)
+                .timestamp(Instant.now())
+                .build();
+
+        when(transactionRepository.findByUserId("1"))
+                .thenReturn(List.of(t1, t2));
+
+
+        List<Transaction> result = transactionService.getTransactionsByUserId("1");
+
+        assertThat(result).hasSize(2);
     }
 
 

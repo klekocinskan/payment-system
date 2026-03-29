@@ -27,15 +27,26 @@ public class TransactionController {
         );
     }
 
-    @GetMapping
-    public TransactionResponse getAllTransactions() {
-        List<Transaction> transactions = transactionService.getAllTransactions();
-        return new TransactionResponse(transactions, transactions.size());
-    }
+
 
     @GetMapping("/{id}")
     public Transaction getTransactionById(@PathVariable String id) {
         return transactionService.getTransactionById(id);
+    }
+
+    @GetMapping
+    public TransactionResponse getTransactions(
+            @RequestParam(required = false) String userId
+    ) {
+        List<Transaction> transactions;
+
+        if (userId != null) {
+            transactions = transactionService.getTransactionsByUserId(userId);
+        } else {
+            transactions = transactionService.getAllTransactions();
+        }
+
+        return new TransactionResponse(transactions, transactions.size());
     }
 
 }
