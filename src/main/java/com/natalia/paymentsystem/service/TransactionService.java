@@ -1,5 +1,6 @@
 package com.natalia.paymentsystem.service;
 
+import com.natalia.paymentsystem.exception.TransactionNotFoundException;
 import com.natalia.paymentsystem.model.Transaction;
 import com.natalia.paymentsystem.model.TransactionStatus;
 import com.natalia.paymentsystem.repository.TransactionRepository;
@@ -29,6 +30,7 @@ public class TransactionService {
             log.warn("UserData not found: {}", userId);
 
             return Transaction.builder()
+                    .id(UUID.randomUUID().toString())
                     .userId(userId)
                     .amount(amount)
                     .currency(currency)
@@ -75,5 +77,10 @@ public class TransactionService {
 
     public List<Transaction> getAllTransactions() {
         return transactionRepository.findAll();
+    }
+
+    public Transaction getTransactionById(String id) {
+        return transactionRepository.findById(id)
+                .orElseThrow(() -> new TransactionNotFoundException(id));
     }
 }

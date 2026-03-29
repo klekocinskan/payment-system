@@ -32,4 +32,10 @@ public class TransactionController {
         List<Transaction> transactions = transactionService.getAllTransactions();
         return new TransactionResponse(transactions, transactions.size());
     }
+
+    @GetMapping("/{id}")
+    public Transaction getTransactionById(@PathVariable String id) {
+        return transactionService.getTransactionById(id);
+    }
+
 }
