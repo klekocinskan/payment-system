@@ -1,127 +1,163 @@
-## Payment System API
+# Payment System API
 
-Simple backend application for handling users and transactions.
+Backend application for managing users and transactions.
 Built with Java and Spring Boot, using PostgreSQL and Docker.
 
+---
 
-###Tech Stack
-Java 17
-Spring Boot
-Spring Data JPA (Hibernate)
-PostgreSQL
-Docker & Docker Compose
-JUnit & Mockito
+## Tech Stack
 
-### Features
-Create users
-Execute transactions
-Transaction status handling (SUCCESS / FAILED / FLAGGED)
-Pagination and filtering (by userId)
-Global exception handling
-Persistent database using Docker volumes
-Unit tests for service layer
+* Java 17
+* Spring Boot
+* Spring Data JPA (Hibernate)
+* PostgreSQL
+* Docker and Docker Compose
+* JUnit and Mockito
 
-### ▶️ How to run
-🐳 Run with Docker 
-docker compose up --build
+---
+
+## Features
+
+* Create users
+* Execute transactions
+* Transaction status handling (SUCCESS / FAILED / FLAGGED)
+* Pagination and filtering (by userId)
+* Global exception handling
+* Persistent database using Docker volumes
+* Unit tests for service layer
+
+---
+
+## How to run
+
+Run the application using Docker:
+
+```bash
+docker compose up -d --build
+```
 
 Application will be available at:
 
+```
 http://localhost:8080
+```
 
-Stop application
+Stop the application:
 
+```bash
 docker compose down
+```
 
-View logs
+View logs:
 
+```bash
 docker compose logs -f
+```
 
-Reset database (remove data)
+Reset database (remove data):
 
+```bash
 docker compose down -v
+```
 
-### Example endpoints
+---
 
-####Create user
+## Example endpoints
+
+### Create user
+
+```http
 POST /users
+```
 
+```json
 {
-"name": "Natalia",
-"balance": 300000,
-"currency": "EUR"
+  "name": "Natalia",
+  "balance": 300000,
+  "currency": "EUR"
 }
+```
 
-####Create transaction
+---
+
+### Create transaction
+
+```http
 POST /transactions
+```
 
+```json
 {
-"userId": "USER_ID",
-"amount": 100,
-"currency": "EUR"
+  "userId": "1",
+  "amount": 100,
+  "currency": "EUR"
 }
+```
 
+```json
 {
-"userId": "1",
-"amount": 300,
-"currency": "EUR"
+  "userId": "1",
+  "amount": 300,
+  "currency": "EUR"
 }
+```
 
+```json
 {
-"userId": "1",
-"amount": 15000,
-"currency": "EUR"
+  "userId": "1",
+  "amount": 15000,
+  "currency": "EUR"
 }
+```
 
-{
-"userId": "2",
-"amount": 100,
-"currency": "EUR"
-}
+---
 
-🟡 Large transaction (may be flagged)
+### Get transactions (pagination)
 
-{
-"userId": "USER_ID",
-"amount": 15000,
-"currency": "PLN"
-}
-
-
-####Get transactions (pagination)
-
+```http
 GET /transactions?page=0&size=5
+```
 
-####Filter by user
-GET /transactions?userId={userId}&page=0&size=5
+---
 
-####Get transaction by id
+### Filter by user
 
+```http
+GET /transactions?userId=1&page=0&size=5
+```
+
+---
+
+### Get transaction by id
+
+```http
 GET /transactions/{id}
+```
 
-###Currency handling
+---
+
+## Currency handling
 
 Transactions are allowed only in the same currency as the user account.
 
 This prevents incorrect balance calculations (e.g. PLN vs EUR).
 
-###Architecture
+---
 
-Controller → HTTP layer
+## Architecture
 
-Service → business logic
+* Controller – HTTP layer
+* Service – business logic
+* Repository – database access
+* DTO – request/response separation
 
-Repository → database access
+---
 
-DTO → request/response separation
+## Notes
 
-###Notes
+* The application is containerized using Docker
+* PostgreSQL runs in a Docker container
+* Data is persisted using Docker volumes
+* The system is ready to be deployed using Docker Compose
 
-The application is fully containerized using Docker
-
-PostgreSQL runs in a Docker container
-
-Data is persisted using Docker volumes
-
-The system is ready to be deployed on any server using Docker Compose
-
+---
